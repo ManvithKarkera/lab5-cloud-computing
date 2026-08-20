@@ -1,0 +1,15 @@
+[Unit]
+Description=Lab5 DynamoDB CRUD API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/deploy/apps/dynamo-api
+ExecStart=/home/deploy/apps/dynamo-api/venv/bin/uvicorn main:app --host 127.0.0.1 --port 8000
+User=deploy
+Group=deploy
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
